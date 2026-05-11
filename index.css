@@ -160,19 +160,21 @@ nav.scrolled {
   color: #FFFFFF !important;
   margin-bottom: 2rem;
   display: inline-block;
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(15px);
   padding: 0.7rem 1.6rem;
   border-radius: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
 }
 
-#community .hero-eyebrow {
+.eyebrow-glass {
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.eyebrow-vivid {
   background: var(--terra);
   backdrop-filter: none;
   border: none;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
 .hero-title {
