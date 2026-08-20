@@ -1,0 +1,6 @@
+# Internal design workflow artifacts
+design-qa.md
+.superdesign/
+
+# macOS metadata
+.DS_Store

@@ -1,135 +1,157 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="open-field">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OpenStorey — Elevating Design, Tech & Music</title>
+    <meta name="theme-color" content="#fbfaf5">
+    <title>OpenStorey — Where disciplines meet</title>
     <meta name="description"
-        content="OpenStorey is a global platform promoting the convergence of Design, Technology, and Music. We partner with world-class creators to offer opportunities to the community.">
-    <link rel="stylesheet" href="index.css?v=1.2">
+        content="OpenStorey connects Design, Tech, Film, and Music into one open ecosystem for ideas, experiences, and culture that move people forward.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&display=swap">
+    <link rel="preload" as="image" href="images/hero.png" fetchpriority="high">
+    <link rel="stylesheet" href="index.css?v=3">
+    <script>
+        try {
+            const savedTheme = localStorage.getItem('openstorey-theme');
+            if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+        } catch (error) {
+            // Private browsing can disable localStorage; the default theme still works.
+        }
+    </script>
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <nav id="navbar">
-        <a href="#" class="logo">OpenStorey</a>
-        <button class="nav-toggle" aria-label="Toggle navigation">
-            <span></span>
-            <span></span>
-        </button>
-        <ul class="nav-links">
-            <li><a href="#design">Design</a></li>
-            <li><a href="#vision">Vision</a></li>
-            <li><a href="#tech">Tech</a></li>
-            <li><a href="#community">Community</a></li>
-            <li><a href="#contact">Collaborate</a></li>
-        </ul>
-    </nav>
+    <header class="site-header" id="top">
+        <nav class="site-nav" aria-label="Primary navigation">
+            <a class="wordmark" href="#top" aria-label="OpenStorey home">OpenStorey</a>
+            <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false"
+                aria-controls="primary-links">
+                <span></span><span></span>
+            </button>
+            <div class="nav-links" id="primary-links">
+                <a href="#disciplines">Work</a>
+                <a href="#story">Studio</a>
+                <a href="#network">Ecosystem</a>
+                <a href="#story">Journal</a>
+                <a href="mailto:hello@openstorey.net" class="nav-talk">Let's talk <span aria-hidden="true">↗</span></a>
+            </div>
+        </nav>
 
-    <header class="hero">
-        <div class="hero-img-wrap">
-            <img src="images/hero.png"
-                alt="A minimalist creative studio with design models, tech gear, and musical instruments"
-                class="hero-img">
-        </div>
-        <div class="hero-content">
-            <span class="hero-eyebrow eyebrow-glass">Where Creativity Meets Innovation</span>
-            <h1 class="hero-title">Elevating the pulse of Design, Tech, and Music.</h1>
-            <p class="hero-sub">We are a global collective dedicated to promoting the intersection of creative
-                expression and technical mastery in a way that is genuine, inspiring, and human.</p>
+        <div class="theme-switcher" role="toolbar" aria-label="Choose a visual theme">
+            <span class="theme-switcher-label">View</span>
+            <div class="theme-options" role="group" aria-label="Themes">
+                <button class="theme-option" type="button" data-theme-option="living-archive" aria-pressed="false">
+                    <span class="theme-swatch" aria-hidden="true"></span>Living Archive
+                </button>
+                <button class="theme-option" type="button" data-theme-option="signal-sound" aria-pressed="false">
+                    <span class="theme-swatch" aria-hidden="true"></span>Signal / Sound
+                </button>
+                <button class="theme-option" type="button" data-theme-option="open-field" aria-pressed="true">
+                    <span class="theme-swatch" aria-hidden="true"></span>Open Field
+                </button>
+            </div>
+            <span class="theme-status" role="status" aria-live="polite">Loading Open Field</span>
         </div>
     </header>
 
-    <section id="design" class="split-section">
-        <div class="section-content">
-            <span class="hero-eyebrow eyebrow-glass">Design Narrative</span>
-            <h2 class="section-title">Where heritage meets precision.</h2>
-            <p>Every project is a translation between two worlds. We believe design is not mere decoration — it is the
-                art of making a space feel inhabited and resonant before you even arrive.</p>
-            <p>From the sensory richness of hand-crafted traditions to the quiet precision of contemporary aesthetics,
-                we curate experiences that feel both deeply personal and effortlessly at ease.</p>
-            <a href="https://openstorey.design/" class="btn btn-primary" target="_blank">Explore Design →</a>
-        </div>
-        <div class="section-img">
-            <img src="images/design_preview.jpg" alt="A sophisticated design flagship store preview">
-        </div>
-    </section>
-
-    <section id="vision" class="mission">
-        <div class="mission-text">
-            <span class="hero-eyebrow eyebrow-glass">Our Vision</span>
-            <h2 class="section-title">A genuine space for global creators.</h2>
-            <p>At OpenStorey, we believe that the most profound innovations happen at the intersection of disciplines.
-                We don't just observe trends; we foster the connections that define them.</p>
-            <p>Our mission is to empower a global community of designers, artists, and engineers. We work to dismantle
-                the silos between industries, ensuring that every creative voice has the tools and the stage to tell
-                their story.</p>
-            <a href="#contact" class="btn btn-primary">Join the collective</a>
-        </div>
-        <div class="mission-img">
-            <img src="images/detail.png" alt="Close up of high-end audio and design equipment"
-                style="width: 100%; height: 600px; object-fit: cover;">
-        </div>
-    </section>
-
-    <section id="tech" class="split-section reverse">
-        <div class="section-img">
-            <img src="images/autoyou.png" alt="AutoYou intelligent automation visualization">
-        </div>
-        <div class="section-content">
-            <span class="hero-eyebrow eyebrow-glass">Tech Engineering</span>
-            <h2 class="section-title">AutoYou: Intelligent Automation.</h2>
-            <p>Pushing the boundaries of what's possible with edge computing and AI agents. AutoYou delivers intelligent
-                automation with sub-3-second connection times and a robust encryption pipeline.</p>
-            <p>By synchronizing signaling logic across Android, iOS, and the cloud, we build systems that are as
-                responsive as they are secure, empowering users to automate their digital lives with confidence.</p>
-            <a href="https://autoyou.me/" class="btn btn-primary" target="_blank">Discover AutoYou →</a>
-        </div>
-    </section>
-
-    <section id="pillars">
-        <h2 class="section-title">What we bring to the world.</h2>
-        <div class="services-grid">
-            <div class="service-card">
-                <h3>Design Mastery</h3>
-                <p>We partner with visionary architects and designers to explore how physical spaces can resonate with
-                    the digital and auditory worlds.</p>
+    <main id="main">
+        <section class="hero reveal" id="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="eyebrow" data-copy="hero-eyebrow">Open field</p>
+                <h1 class="hero-title" id="hero-title" data-copy="hero-title">Where Design, Tech, Film, and Music meet.</h1>
+                <p class="hero-body" data-copy="hero-body">An open ecosystem for making ideas, experiences, and culture that move people forward.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#disciplines"><span data-copy="hero-primary">Explore the ecosystem</span><span aria-hidden="true">↗</span></a>
+                    <a class="button button-secondary" href="mailto:hello@openstorey.net"><span data-copy="hero-secondary">Collaborate</span><span aria-hidden="true">↗</span></a>
+                </div>
+                <p class="hero-note"><span class="status-dot" aria-hidden="true"></span><span data-copy="hero-note">Open to new collaborations.</span></p>
             </div>
-            <div class="service-card">
-                <h3>Technical Innovation</h3>
-                <p>Collaborating with top-tier engineers to build the next generation of creative tools, ensuring
-                    technology serves the human spirit.</p>
+
+            <div class="hero-visual" aria-label="OpenStorey creative studio image collage">
+                <div class="hero-visual-frame">
+                    <img class="hero-image hero-image-main" src="images/hero.png"
+                        alt="An open creative studio combining design workstations, technology, and a piano" width="1024" height="1024">
+                    <img class="hero-image hero-image-detail" src="images/detail.png"
+                        alt="Close-up of music production equipment" width="1024" height="1024" loading="lazy">
+                </div>
+                <div class="hero-orbit" aria-hidden="true">
+                    <span class="orbit-label orbit-design">Design</span>
+                    <span class="orbit-label orbit-tech">Tech</span>
+                    <span class="orbit-label orbit-film">Film</span>
+                    <span class="orbit-label orbit-music">Music</span>
+                    <span class="orbit-core">OS</span>
+                </div>
+                <p class="hero-caption"><span data-copy="hero-caption">Building better stories</span><span aria-hidden="true">↗</span></p>
             </div>
-            <div class="service-card">
-                <h3>Musical Soul</h3>
-                <p>Promoting artists who push the boundaries of sound, integrating music into every layer of our design
-                    and tech initiatives.</p>
+        </section>
+
+        <section class="discipline-section reveal" id="disciplines" aria-labelledby="disciplines-title">
+            <div class="section-heading">
+                <p class="eyebrow" data-copy="section-eyebrow">The ecosystem</p>
+                <h2 class="section-title" id="disciplines-title" data-copy="section-title">Four disciplines. One shared purpose.</h2>
+                <p class="section-lead" data-copy="section-lead">We bring together complementary minds and craft to design, build, tell, and compose work with impact. Hover a discipline to explore.</p>
             </div>
-        </div>
-    </section>
 
-    <section id="community" style="background: var(--deep); color: var(--ivory);">
-        <div style="max-width: 800px;">
-            <span class="hero-eyebrow eyebrow-vivid">Opportunities</span>
-            <h2 class="section-title" style="color: var(--ivory);">Empowering the next generation.</h2>
-            <p style="font-size: 1.2rem; font-weight: 200; line-height: 1.8; opacity: 0.8;">"True creativity is a shared
-                journey. We offer mentorships, workshops, and creative grants to ensure the future of Design, Tech, and
-                Music is as diverse and vibrant as the world we inhabit."</p>
-        </div>
-    </section>
+            <div class="discipline-grid">
+                <article class="discipline-card discipline-design" tabindex="0" data-discipline="design">
+                    <div class="discipline-card-head"><span class="discipline-index">01</span><span class="discipline-meta">OpenStorey.Design</span></div>
+                    <div class="discipline-card-body"><h3>Design</h3><p data-discipline-copy="design">Brand, experience, and product design that's human and intentional.</p><a href="https://openstorey.design/" target="_blank" rel="noreferrer">Explore design <span aria-hidden="true">↗</span></a></div>
+                    <div class="discipline-media"><img src="images/design_preview.jpg" alt="A warm, refined interior design project" width="1024" height="1373" loading="lazy"></div>
+                </article>
+                <article class="discipline-card discipline-tech" tabindex="0" data-discipline="tech">
+                    <div class="discipline-card-head"><span class="discipline-index">02</span><span class="discipline-meta">AutoYou.me</span></div>
+                    <div class="discipline-card-body"><h3>Tech</h3><p data-discipline-copy="tech">Engineering, platforms, and systems that scale beautiful ideas.</p><a href="https://autoyou.me/" target="_blank" rel="noreferrer">Explore tech <span aria-hidden="true">↗</span></a></div>
+                    <div class="discipline-media"><img src="images/autoyou.png" alt="AutoYou intelligent automation visualization" width="1024" height="1024" loading="lazy"></div>
+                </article>
+                <article class="discipline-card discipline-film" tabindex="0" data-discipline="film">
+                    <div class="discipline-card-head"><span class="discipline-index">03</span><span class="discipline-meta">Story / moving image</span></div>
+                    <div class="discipline-card-body"><h3>Film</h3><p data-discipline-copy="film">Storytelling and production that moves audiences and culture.</p><a href="#story">Explore film <span aria-hidden="true">↗</span></a></div>
+                    <div class="discipline-media"><img src="images/hero.png" alt="Creative studio scene with people at work" width="1024" height="1024" loading="lazy"></div>
+                </article>
+                <article class="discipline-card discipline-music" tabindex="0" data-discipline="music">
+                    <div class="discipline-card-head"><span class="discipline-index">04</span><span class="discipline-meta">The Studio Hertz</span></div>
+                    <div class="discipline-card-body"><h3>Music</h3><p data-discipline-copy="music">Original music, sound design, and sonic identities that resonate.</p><a href="https://thestudiohertz.wixsite.com/studio" target="_blank" rel="noreferrer">Explore music <span aria-hidden="true">↗</span></a></div>
+                    <div class="discipline-media"><img src="images/detail.png" alt="Hands shaping a music production mix" width="1024" height="1024" loading="lazy"></div>
+                </article>
+            </div>
+        </section>
 
-    <section id="contact" style="text-align: center;">
-        <h2 class="section-title" style="margin: 0 auto 4rem;">Let's build something resonant.</h2>
-        <p style="max-width: 600px; margin: 0 auto 3rem; color: var(--stone);">If you're a designer, artist, or engineer
-            looking to collaborate or share your work with the world, we'd love to connect with you.</p>
-        <a href="mailto:hello@openstorey.net" class="btn btn-primary">Get in Touch</a>
-    </section>
+        <section class="story-section reveal" id="story" aria-labelledby="story-title">
+            <div class="story-copy">
+                <p class="eyebrow" data-copy="story-eyebrow">What we do</p>
+                <h2 class="section-title" id="story-title" data-copy="story-title">From spark to legacy.</h2>
+                <p class="story-body" data-copy="story-body">Strategy to execution. Concept to craft. We build meaningful work across every touchpoint.</p>
+                <a class="text-link" href="mailto:hello@openstorey.net"><span data-copy="story-link">See how we work</span> <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="story-image"><img src="images/hero.png" alt="OpenStorey studio overlooking the water" width="1024" height="1024" loading="lazy"></div>
+        </section>
 
-    <footer>
-        <div class="footer-logo">OpenStorey</div>
-        <p><a href="mailto:hello@openstorey.net">hello@openstorey.net</a></p>
-        <p>© 2026 OpenStorey. All rights reserved.</p>
+        <section class="network-section reveal" id="network" aria-labelledby="network-title">
+            <div class="network-intro"><p class="eyebrow">The OpenStorey network</p><h2 class="section-title" id="network-title" data-copy="network-title">Connected spaces. Shared values.</h2><p data-copy="network-body">Different lenses, one shared purpose.</p></div>
+            <div class="network-links">
+                <a href="https://openstorey.design/" target="_blank" rel="noreferrer"><span class="network-mark mark-design" aria-hidden="true"></span><span><strong>openstorey.design</strong><small>Designing useful futures.</small><em>Visit site ↗</em></span></a>
+                <a href="https://autoyou.me/" target="_blank" rel="noreferrer"><span class="network-mark mark-tech" aria-hidden="true"></span><span><strong>autoyou.me</strong><small>Technology with a human pulse.</small><em>Visit site ↗</em></span></a>
+                <a href="https://thestudiohertz.wixsite.com/studio" target="_blank" rel="noreferrer"><span class="network-mark mark-music" aria-hidden="true"></span><span><strong>The Studio Hertz</strong><small>Original music and sound craft.</small><em>Visit site ↗</em></span></a>
+            </div>
+        </section>
+
+        <section class="contact-section reveal" id="contact" aria-labelledby="contact-title">
+            <p class="eyebrow">Let's build</p>
+            <h2 class="section-title" id="contact-title">Make something resonant.</h2>
+            <a class="button button-primary" href="mailto:hello@openstorey.net">Start a conversation <span aria-hidden="true">↗</span></a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div><a class="wordmark" href="#top">OpenStorey</a><p>An open ecosystem where Design, Tech, Film, and Music meet.</p></div>
+        <div class="footer-links"><a href="#disciplines">Work</a><a href="#story">Studio</a><a href="#network">Ecosystem</a><a href="mailto:hello@openstorey.net">Contact</a></div>
+        <p class="footer-meta">© 2026 OpenStorey. All rights reserved.</p>
     </footer>
 
     <script src="main.js"></script>
