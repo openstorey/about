@@ -26,7 +26,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 'story-body': 'OpenStorey brings together a multidisciplinary team and a global network of collaborators. We partner with ambitious clients and independent creators to build timeless work that lives at the intersection of art, technology, and soul.',
                 'story-link': 'About the studio',
                 'network-title': 'Three entities. One ecosystem.',
-                'network-body': 'Different practices, shared curiosity.'
+                'network-body': 'Different practices, shared curiosity.',
+                'journal-eyebrow': 'The journal',
+                'journal-title': 'Notes from the archive.',
+                'journal-body': 'Ideas, process, and the connections between the things we make.',
+                'journal-entry-1-title': 'Four disciplines. One living story.',
+                'journal-entry-1-meta': 'Archive note / the ecosystem',
+                'journal-entry-2-title': 'A studio built for collaboration.',
+                'journal-entry-2-meta': 'Studio note / how we work',
+                'journal-entry-3-title': 'Three entities. One ecosystem.',
+                'journal-entry-3-meta': 'Network note / our collaborators'
             },
             disciplineCopy: {
                 design: 'Brand identity, digital products, and spaces with clarity and character.',
@@ -53,7 +62,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 'story-body': 'Agile specialists under the OpenStorey umbrella, collaborating across disciplines to deliver integrated, future-facing work.',
                 'story-link': 'Find your frequency',
                 'network-title': 'Three connected studios. One shared signal.',
-                'network-body': 'Design, technology, and sound in conversation.'
+                'network-body': 'Design, technology, and sound in conversation.',
+                'journal-eyebrow': 'The journal',
+                'journal-title': 'Signals from the studio.',
+                'journal-body': 'Notes on craft, collaboration, and the ideas that stay in motion.',
+                'journal-entry-1-title': 'Where craft meets frequency.',
+                'journal-entry-1-meta': 'Signal note / the disciplines',
+                'journal-entry-2-title': 'Build something that moves.',
+                'journal-entry-2-meta': 'Studio note / our ecosystem',
+                'journal-entry-3-title': 'Three connected studios.',
+                'journal-entry-3-meta': 'Network note / our collaborators'
             },
             disciplineCopy: {
                 design: 'Brand systems, visual language, and digital experiences that communicate with clarity.',
@@ -80,7 +98,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 'story-body': 'Strategy to execution. Concept to craft. We build meaningful work across every touchpoint.',
                 'story-link': 'See how we work',
                 'network-title': 'Connected spaces. Shared values.',
-                'network-body': 'Different lenses, one shared purpose.'
+                'network-body': 'Different lenses, one shared purpose.',
+                'journal-eyebrow': 'The journal',
+                'journal-title': 'Notes from the open field.',
+                'journal-body': 'Ideas, process, and the connections between the things we make.',
+                'journal-entry-1-title': 'Four disciplines. One shared purpose.',
+                'journal-entry-1-meta': 'Field note / the ecosystem',
+                'journal-entry-2-title': 'From spark to legacy.',
+                'journal-entry-2-meta': 'Studio note / how we work',
+                'journal-entry-3-title': 'Connected spaces. Shared values.',
+                'journal-entry-3-meta': 'Network note / our collaborators'
             },
             disciplineCopy: {
                 design: "Brand, experience, and product design that's human and intentional.",
@@ -93,8 +120,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     console.assert(Object.keys(THEMES).length === 3, 'OpenStorey requires exactly three themes.');
 
-    const initialTheme = THEMES[root.dataset.theme] ? root.dataset.theme : 'open-field';
-    const themeAssets = ['images/open-field-collage.png', 'images/open-field-map.png', 'images/hero.png', 'images/design_preview.jpg', 'images/detail.png', 'images/autoyou.png'];
+    const initialTheme = THEMES[root.dataset.theme] ? root.dataset.theme : 'living-archive';
+    const themeAssets = {
+        'living-archive': ['images/hero.png', 'images/design_preview.jpg', 'images/detail.png', 'images/autoyou.png', 'images/autoyou-logo.png', 'images/studio-hertz-logo.png'],
+        'signal-sound': ['images/hero.png', 'images/design_preview.jpg', 'images/detail.png', 'images/autoyou.png', 'images/autoyou-logo.png', 'images/studio-hertz-logo.png'],
+        'open-field': ['images/open-field-collage.png', 'images/open-field-map.png']
+    };
     const heroImages = {
         'living-archive': { src: 'images/hero.png', alt: 'An open creative studio combining design workstations, technology, and a piano', width: 1024, height: 1024 },
         'signal-sound': { src: 'images/hero.png', alt: 'An open creative studio combining design workstations, technology, and a piano', width: 1024, height: 1024 },
@@ -142,7 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function warmTheme(theme) {
         if (warmedThemes.has(theme)) return Promise.resolve();
-        return Promise.allSettled(themeAssets.map(preloadAsset)).then(() => {
+        return Promise.allSettled((themeAssets[theme] || []).map(preloadAsset)).then(() => {
             warmedThemes.add(theme);
         });
     }
@@ -204,10 +235,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const hero = document.querySelector('.hero');
     if (!reduceMotion && hero) {
+        let pointerFrame = 0;
+        let pointerClientX = 0;
+        let pointerClientY = 0;
         hero.addEventListener('pointermove', event => {
-            const rect = hero.getBoundingClientRect();
-            hero.style.setProperty('--pointer-x', ((event.clientX - rect.left) / rect.width - 0.5) * 24);
-            hero.style.setProperty('--pointer-y', ((event.clientY - rect.top) / rect.height - 0.5) * 24);
+            pointerClientX = event.clientX;
+            pointerClientY = event.clientY;
+            if (pointerFrame) return;
+            pointerFrame = requestAnimationFrame(() => {
+                const rect = hero.getBoundingClientRect();
+                hero.style.setProperty('--pointer-x', ((pointerClientX - rect.left) / rect.width - 0.5) * 24);
+                hero.style.setProperty('--pointer-y', ((pointerClientY - rect.top) / rect.height - 0.5) * 24);
+                pointerFrame = 0;
+            });
+        });
+        hero.addEventListener('pointerleave', () => {
+            hero.style.setProperty('--pointer-x', 0);
+            hero.style.setProperty('--pointer-y', 0);
         });
     }
 });
