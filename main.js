@@ -3,8 +3,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const header = document.querySelector('.site-header');
     const navToggle = document.querySelector('.nav-toggle');
     const navLinks = document.querySelector('.nav-links');
-    const themeStatus = document.querySelector('.theme-status');
     const themeButtons = [...document.querySelectorAll('[data-theme-option]')];
+    const heroImage = document.querySelector('.hero-image-main');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const THEMES = {
@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
             name: 'Open Field',
             copy: {
                 'hero-eyebrow': 'Open field',
-                'hero-title': 'Where Design, Tech, Film, and Music meet.',
+                'hero-title': 'Where Design,<br>Tech, <span class="hero-title-accent hero-title-accent-film">Film,</span><br>and <span class="hero-title-accent hero-title-accent-music">Music</span> meet.',
                 'hero-body': 'An open ecosystem for making ideas, experiences, and culture that move people forward.',
                 'hero-primary': 'Explore the ecosystem',
                 'hero-secondary': 'Collaborate',
@@ -94,14 +94,19 @@ document.addEventListener('DOMContentLoaded', () => {
     console.assert(Object.keys(THEMES).length === 3, 'OpenStorey requires exactly three themes.');
 
     const initialTheme = THEMES[root.dataset.theme] ? root.dataset.theme : 'open-field';
-    const themeAssets = ['images/hero.png', 'images/design_preview.jpg', 'images/detail.png', 'images/autoyou.png'];
+    const themeAssets = ['images/open-field-collage.png', 'images/open-field-map.png', 'images/hero.png', 'images/design_preview.jpg', 'images/detail.png', 'images/autoyou.png'];
+    const heroImages = {
+        'living-archive': { src: 'images/hero.png', alt: 'An open creative studio combining design workstations, technology, and a piano', width: 1024, height: 1024 },
+        'signal-sound': { src: 'images/hero.png', alt: 'An open creative studio combining design workstations, technology, and a piano', width: 1024, height: 1024 },
+        'open-field': { src: 'images/open-field-collage.png', alt: 'Editorial collage of a woman in a cap working at a laptop beside a studio speaker, camera, and piano keyboard', width: 1122, height: 1402 }
+    };
     const warmedThemes = new Set();
 
     function updateCopy(theme) {
         const selected = THEMES[theme];
         Object.entries(selected.copy).forEach(([key, value]) => {
             const node = document.querySelector('[data-copy="' + key + '"]');
-            if (node) node.textContent = value;
+            if (node) node[key === 'hero-title' ? 'innerHTML' : 'textContent'] = value;
         });
         Object.entries(selected.disciplineCopy).forEach(([key, value]) => {
             const node = document.querySelector('[data-discipline-copy="' + key + '"]');
@@ -114,19 +119,16 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!THEMES[theme]) return;
         root.dataset.theme = theme;
         updateCopy(theme);
+        if (heroImage && heroImages[theme]) {
+            const image = heroImages[theme];
+            heroImage.src = image.src;
+            heroImage.alt = image.alt;
+            heroImage.width = image.width;
+            heroImage.height = image.height;
+        }
         themeButtons.forEach(button => {
             button.setAttribute('aria-pressed', String(button.dataset.themeOption === theme));
         });
-        try {
-            localStorage.setItem('openstorey-theme', theme);
-        } catch (error) {
-            // Preference storage is optional.
-        }
-        if (themeStatus) {
-            themeStatus.textContent = warmedThemes.has(theme)
-                ? THEMES[theme].name + ' ready'
-                : 'Loading ' + THEMES[theme].name;
-        }
     }
 
     function preloadAsset(src) {
@@ -142,17 +144,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (warmedThemes.has(theme)) return Promise.resolve();
         return Promise.allSettled(themeAssets.map(preloadAsset)).then(() => {
             warmedThemes.add(theme);
-            if (root.dataset.theme === theme && themeStatus) {
-                themeStatus.textContent = THEMES[theme].name + ' ready';
-            }
         });
     }
 
     function warmOtherThemes() {
         const remaining = Object.keys(THEMES).filter(theme => !warmedThemes.has(theme));
-        remaining.reduce((promise, theme) => promise.then(() => warmTheme(theme)), Promise.resolve()).then(() => {
-            if (themeStatus) themeStatus.textContent = 'All themes ready';
-        });
+        remaining.reduce((promise, theme) => promise.then(() => warmTheme(theme)), Promise.resolve());
     }
 
     setTheme(initialTheme);
@@ -183,14 +180,6 @@ document.addEventListener('DOMContentLoaded', () => {
         navToggle?.classList.remove('is-open');
         navToggle?.setAttribute('aria-expanded', 'false');
         navToggle?.setAttribute('aria-label', 'Open navigation');
-    }));
-
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => anchor.addEventListener('click', event => {
-        const targetId = anchor.getAttribute('href');
-        const target = targetId === '#' ? document.querySelector('#top') : document.querySelector(targetId);
-        if (!target) return;
-        event.preventDefault();
-        target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
     }));
 
     const revealNodes = document.querySelectorAll('.reveal');

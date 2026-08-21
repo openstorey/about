@@ -12,16 +12,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&display=swap">
-    <link rel="preload" as="image" href="images/hero.png" fetchpriority="high">
-    <link rel="stylesheet" href="index.css?v=3">
-    <script>
-        try {
-            const savedTheme = localStorage.getItem('openstorey-theme');
-            if (savedTheme) document.documentElement.dataset.theme = savedTheme;
-        } catch (error) {
-            // Private browsing can disable localStorage; the default theme still works.
-        }
-    </script>
+    <link rel="preload" as="image" href="images/open-field-collage.png" fetchpriority="high">
+    <link rel="stylesheet" href="index.css?v=4">
 </head>
 
 <body>
@@ -38,8 +30,9 @@
                 <a href="#disciplines">Work</a>
                 <a href="#story">Studio</a>
                 <a href="#network">Ecosystem</a>
-                <a href="#story">Journal</a>
-                <a href="mailto:hello@openstorey.net" class="nav-talk">Let's talk <span aria-hidden="true">↗</span></a>
+                <a href="#journal">Journal</a>
+                <a href="#careers">Careers</a>
+                <a href="#contact" class="nav-talk">Let's talk <span aria-hidden="true">↗</span></a>
             </div>
         </nav>
 
@@ -56,7 +49,6 @@
                     <span class="theme-swatch" aria-hidden="true"></span>Open Field
                 </button>
             </div>
-            <span class="theme-status" role="status" aria-live="polite">Loading Open Field</span>
         </div>
     </header>
 
@@ -64,7 +56,7 @@
         <section class="hero reveal" id="hero" aria-labelledby="hero-title">
             <div class="hero-copy">
                 <p class="eyebrow" data-copy="hero-eyebrow">Open field</p>
-                <h1 class="hero-title" id="hero-title" data-copy="hero-title">Where Design, Tech, Film, and Music meet.</h1>
+                <h1 class="hero-title" id="hero-title"><span class="hero-title-content" data-copy="hero-title">Where Design,<br>Tech, <span class="hero-title-accent hero-title-accent-film">Film,</span><br>and <span class="hero-title-accent hero-title-accent-music">Music</span> meet.</span></h1>
                 <p class="hero-body" data-copy="hero-body">An open ecosystem for making ideas, experiences, and culture that move people forward.</p>
                 <div class="hero-actions">
                     <a class="button button-primary" href="#disciplines"><span data-copy="hero-primary">Explore the ecosystem</span><span aria-hidden="true">↗</span></a>
@@ -75,17 +67,16 @@
 
             <div class="hero-visual" aria-label="OpenStorey creative studio image collage">
                 <div class="hero-visual-frame">
-                    <img class="hero-image hero-image-main" src="images/hero.png"
-                        alt="An open creative studio combining design workstations, technology, and a piano" width="1024" height="1024">
+                    <img class="hero-image hero-image-main" src="images/open-field-collage.png"
+                        alt="Editorial collage of a woman in a cap working at a laptop beside a studio speaker, camera, and piano keyboard" width="1122" height="1402">
                     <img class="hero-image hero-image-detail" src="images/detail.png"
                         alt="Close-up of music production equipment" width="1024" height="1024" loading="lazy">
                 </div>
                 <div class="hero-orbit" aria-hidden="true">
-                    <span class="orbit-label orbit-design">Design</span>
-                    <span class="orbit-label orbit-tech">Tech</span>
+                    <span class="orbit-label orbit-design">Designing<br>useful<br>futures</span>
+                    <span class="orbit-label orbit-tech">Building<br>better<br>stories</span>
                     <span class="orbit-label orbit-film">Film</span>
-                    <span class="orbit-label orbit-music">Music</span>
-                    <span class="orbit-core">OS</span>
+                    <span class="orbit-label orbit-music">Sound<br>shapes<br>everything</span>
                 </div>
                 <p class="hero-caption"><span data-copy="hero-caption">Building better stories</span><span aria-hidden="true">↗</span></p>
             </div>
@@ -101,22 +92,22 @@
             <div class="discipline-grid">
                 <article class="discipline-card discipline-design" tabindex="0" data-discipline="design">
                     <div class="discipline-card-head"><span class="discipline-index">01</span><span class="discipline-meta">OpenStorey.Design</span></div>
-                    <div class="discipline-card-body"><h3>Design</h3><p data-discipline-copy="design">Brand, experience, and product design that's human and intentional.</p><a href="https://openstorey.design/" target="_blank" rel="noreferrer">Explore design <span aria-hidden="true">↗</span></a></div>
+                    <div class="discipline-card-body"><h3>Design</h3><p data-discipline-copy="design">Brand, experience, and product design that's human and intentional.</p><a href="https://openstorey.design/" target="_blank" rel="noreferrer">Read more <span aria-hidden="true">↗</span></a></div>
                     <div class="discipline-media"><img src="images/design_preview.jpg" alt="A warm, refined interior design project" width="1024" height="1373" loading="lazy"></div>
                 </article>
                 <article class="discipline-card discipline-tech" tabindex="0" data-discipline="tech">
                     <div class="discipline-card-head"><span class="discipline-index">02</span><span class="discipline-meta">AutoYou.me</span></div>
-                    <div class="discipline-card-body"><h3>Tech</h3><p data-discipline-copy="tech">Engineering, platforms, and systems that scale beautiful ideas.</p><a href="https://autoyou.me/" target="_blank" rel="noreferrer">Explore tech <span aria-hidden="true">↗</span></a></div>
+                    <div class="discipline-card-body"><h3>Tech</h3><p data-discipline-copy="tech">Engineering, platforms, and systems that scale beautiful ideas.</p><a href="https://autoyou.me/" target="_blank" rel="noreferrer">Read more <span aria-hidden="true">↗</span></a></div>
                     <div class="discipline-media"><img src="images/autoyou.png" alt="AutoYou intelligent automation visualization" width="1024" height="1024" loading="lazy"></div>
                 </article>
                 <article class="discipline-card discipline-film" tabindex="0" data-discipline="film">
                     <div class="discipline-card-head"><span class="discipline-index">03</span><span class="discipline-meta">Story / moving image</span></div>
-                    <div class="discipline-card-body"><h3>Film</h3><p data-discipline-copy="film">Storytelling and production that moves audiences and culture.</p><a href="#story">Explore film <span aria-hidden="true">↗</span></a></div>
+                    <div class="discipline-card-body"><h3>Film</h3><p data-discipline-copy="film">Storytelling and production that moves audiences and culture.</p><a href="#story">Read more <span aria-hidden="true">↗</span></a></div>
                     <div class="discipline-media"><img src="images/hero.png" alt="Creative studio scene with people at work" width="1024" height="1024" loading="lazy"></div>
                 </article>
                 <article class="discipline-card discipline-music" tabindex="0" data-discipline="music">
                     <div class="discipline-card-head"><span class="discipline-index">04</span><span class="discipline-meta">The Studio Hertz</span></div>
-                    <div class="discipline-card-body"><h3>Music</h3><p data-discipline-copy="music">Original music, sound design, and sonic identities that resonate.</p><a href="https://thestudiohertz.wixsite.com/studio" target="_blank" rel="noreferrer">Explore music <span aria-hidden="true">↗</span></a></div>
+                    <div class="discipline-card-body"><h3>Music</h3><p data-discipline-copy="music">Original music, sound design, and sonic identities that resonate.</p><a href="https://thestudiohertz.wixsite.com/studio" target="_blank" rel="noreferrer">Read more <span aria-hidden="true">↗</span></a></div>
                     <div class="discipline-media"><img src="images/detail.png" alt="Hands shaping a music production mix" width="1024" height="1024" loading="lazy"></div>
                 </article>
             </div>
@@ -141,6 +132,42 @@
             </div>
         </section>
 
+        <section class="journal-section reveal" id="journal" aria-labelledby="journal-title">
+            <div class="journal-intro">
+                <p class="eyebrow">The journal</p>
+                <h2 class="section-title" id="journal-title">Notes from the open field.</h2>
+                <p>Ideas, process, and the connections between the things we make.</p>
+            </div>
+            <div class="journal-list">
+                <a class="journal-entry" href="#disciplines">
+                    <span class="journal-entry-index">01</span>
+                    <span><strong>Four disciplines. One shared purpose.</strong><small>Field note / the ecosystem</small></span>
+                    <span aria-hidden="true">↗</span>
+                </a>
+                <a class="journal-entry" href="#story">
+                    <span class="journal-entry-index">02</span>
+                    <span><strong>From spark to legacy.</strong><small>Studio note / how we work</small></span>
+                    <span aria-hidden="true">↗</span>
+                </a>
+                <a class="journal-entry" href="#network">
+                    <span class="journal-entry-index">03</span>
+                    <span><strong>Connected spaces. Shared values.</strong><small>Network note / our collaborators</small></span>
+                    <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="careers-section reveal" id="careers" aria-labelledby="careers-title">
+            <div>
+                <p class="eyebrow">Careers</p>
+                <h2 class="section-title" id="careers-title">Bring your discipline to the table.</h2>
+            </div>
+            <div class="careers-copy">
+                <p>We make better work with curious people who move between disciplines. If that sounds like you, start a conversation.</p>
+                <a class="button button-secondary" href="mailto:hello@openstorey.net?subject=Careers%20at%20OpenStorey">Say hello <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+
         <section class="contact-section reveal" id="contact" aria-labelledby="contact-title">
             <p class="eyebrow">Let's build</p>
             <h2 class="section-title" id="contact-title">Make something resonant.</h2>
@@ -150,7 +177,7 @@
 
     <footer class="site-footer">
         <div><a class="wordmark" href="#top">OpenStorey</a><p>An open ecosystem where Design, Tech, Film, and Music meet.</p></div>
-        <div class="footer-links"><a href="#disciplines">Work</a><a href="#story">Studio</a><a href="#network">Ecosystem</a><a href="mailto:hello@openstorey.net">Contact</a></div>
+        <div class="footer-links"><a href="#disciplines">Work</a><a href="#story">Studio</a><a href="#network">Ecosystem</a><a href="#journal">Journal</a><a href="#careers">Careers</a><a href="#contact">Contact</a></div>
         <p class="footer-meta">© 2026 OpenStorey. All rights reserved.</p>
     </footer>
 
