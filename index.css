@@ -157,16 +157,16 @@ main > section { scroll-margin-top: 9rem; }
 .network-intro .section-title { max-width: 16ch; font-size: clamp(2.25rem, 4vw, 4.5rem); }
 .network-intro > p:last-child { max-width: 19rem; margin-top: 1.25rem; color: var(--muted); font-family: var(--serif); font-size: 1.15rem; }
 .network-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: stretch; }
-.network-links a { min-height: 14rem; padding: 1.4rem; display: flex; flex-direction: column; gap: 1.4rem; border: 1px solid var(--line); background: var(--surface); text-decoration: none; }
+.network-links a { min-height: 14rem; padding: 1.4rem; display: grid; grid-template-rows: 5rem 1fr; align-items: start; gap: 1.4rem; border: 1px solid var(--line); background: var(--surface); text-decoration: none; }
 .network-links a:hover, .network-links a:focus-visible { border-color: var(--accent); transform: translateY(-0.35rem); box-shadow: var(--shadow); }
-.network-links strong { display: block; color: var(--ink); font-family: var(--serif); font-size: 1.35rem; font-weight: 400; }
+.network-links strong { display: block; color: var(--ink); font-family: var(--serif); font-size: 1.35rem; font-weight: 400; white-space: nowrap; }
 .network-links small { display: block; margin-top: 0.5rem; color: var(--muted); font-size: 0.85rem; line-height: 1.4; }
 .network-links em { display: block; margin-top: 1.3rem; color: var(--accent); font-family: var(--mono); font-size: 0.62rem; font-style: normal; letter-spacing: 0.08em; text-transform: uppercase; }
 .network-mark { width: 2rem; height: 2rem; display: block; border: 1px solid currentColor; }
 .network-logo { border: 0; object-fit: contain; }
 .network-logo.mark-tech { width: 2.5rem; height: 2.5rem; transform: none; }
 .network-logo.mark-music { width: 8rem; height: 2.25rem; padding: 0.35rem 0.5rem; background: #3b3b3b; border-radius: 0; transform: none; }
-.network-logo.mark-design { width: 8rem; height: 5.7rem; border-radius: 0; box-shadow: none; transform: none; }
+.network-logo.mark-design { width: 5.25rem; height: auto; border-radius: 0; box-shadow: none; transform: none; }
 .network-mark:not(.network-logo).mark-design { color: var(--accent); border-radius: 50%; box-shadow: 0.6rem 0 0 -0.2rem var(--accent), 0 0.6rem 0 -0.2rem var(--accent); }
 .mark-tech { color: var(--accent-2); transform: rotate(45deg); }
 .mark-music { color: var(--accent-3); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
