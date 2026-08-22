@@ -246,9 +246,11 @@ html[data-theme='open-field'] .orbit-music { top: 39%; right: -1%; bottom: auto;
 html[data-theme='open-field'] .section-title { max-width: none; font-family: var(--sans); font-size: clamp(1.65rem, 2vw, 2.15rem); font-weight: 600; letter-spacing: -0.055em; line-height: 1.05; }
 html[data-theme='open-field'] .section-lead { max-width: 37rem; margin-top: 0.7rem; font-size: 0.98rem; font-weight: 400; line-height: 1.45; }
 html[data-theme='open-field'] .discipline-grid { min-height: 35rem; padding: 2rem 1.8rem 5rem; gap: clamp(1.25rem, 4.5vw, 4.5rem); background: var(--soft) url("images/open-field-map.png") center / cover no-repeat; }
-html[data-theme='open-field'] .discipline-card { min-height: 20rem; aspect-ratio: 1; padding: 2.8rem 2.35rem 2.35rem; overflow: hidden; border-radius: 50%; background: color-mix(in srgb, var(--page) 92%, transparent); box-shadow: none; }
+html[data-theme='open-field'] .discipline-card { min-height: 20rem; aspect-ratio: 1; padding: 3.5rem; overflow: hidden; border-radius: 50%; background: color-mix(in srgb, var(--page) 92%, transparent); box-shadow: none; }
 html[data-theme='open-field'] .discipline-card-head, html[data-theme='open-field'] .discipline-card-body { position: relative; z-index: 1; }
-html[data-theme='open-field'] .discipline-index { line-height: 0.9; }
+html[data-theme='open-field'] .discipline-card-head { min-width: 0; gap: 0.5rem; }
+html[data-theme='open-field'] .discipline-index { flex: 0 0 auto; line-height: 0.85; }
+html[data-theme='open-field'] .discipline-meta { min-width: 0; max-width: 7rem; font-size: 0.52rem; line-height: 1.35; overflow-wrap: anywhere; }
 html[data-theme='open-field'] .discipline-card:nth-child(1) .discipline-index, html[data-theme='open-field'] .discipline-card:nth-child(1) h3, html[data-theme='open-field'] .discipline-card:nth-child(4) .discipline-index, html[data-theme='open-field'] .discipline-card:nth-child(4) h3 { color: var(--accent); }
 html[data-theme='open-field'] .discipline-card:nth-child(2) .discipline-index, html[data-theme='open-field'] .discipline-card:nth-child(2) h3 { color: var(--accent-2); }
 html[data-theme='open-field'] .discipline-card:nth-child(3) .discipline-index, html[data-theme='open-field'] .discipline-card:nth-child(3) h3 { color: var(--accent-3); }
@@ -259,9 +261,10 @@ html[data-theme='open-field'] .discipline-card:nth-child(3) { transform: transla
 html[data-theme='open-field'] .discipline-card:nth-child(3):hover, html[data-theme='open-field'] .discipline-card:nth-child(3):focus-visible, html[data-theme='open-field'] .discipline-card:nth-child(3).is-active { transform: translateY(2.7rem) rotate(-1deg); }
 html[data-theme='open-field'] .discipline-card:nth-child(4) { transform: translateY(1.5rem); }
 html[data-theme='open-field'] .discipline-card:nth-child(4):hover, html[data-theme='open-field'] .discipline-card:nth-child(4):focus-visible, html[data-theme='open-field'] .discipline-card:nth-child(4).is-active { transform: translateY(0.7rem) rotate(1deg); }
-html[data-theme='open-field'] .discipline-card-body { margin-top: 1.7rem; display: flex; flex: 1; flex-direction: column; }
+html[data-theme='open-field'] .discipline-card-body { margin-top: 1.25rem; display: flex; flex: 1; flex-direction: column; }
+html[data-theme='open-field'] .discipline-card h3 { line-height: 1.1; }
 html[data-theme='open-field'] .discipline-card-body a { align-self: flex-start; margin-top: 0.4rem; white-space: nowrap; }
-html[data-theme='open-field'] .discipline-card p { min-height: 4.3rem; margin-bottom: 0.45rem; }
+html[data-theme='open-field'] .discipline-card p { min-height: 4rem; margin-bottom: 0.45rem; line-height: 1.35; }
 html[data-theme='open-field'] .discipline-media { display: none; }
 html[data-theme='open-field'] .story-section { margin-top: 8rem; }
 
@@ -277,7 +280,7 @@ html[data-theme='open-field'] .story-section { margin-top: 8rem; }
   .hero-visual { min-height: min(72vw, 45rem); }
   .discipline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   html[data-theme='open-field'] .discipline-grid { gap: 1rem; padding: 1rem; }
-  html[data-theme='open-field'] .discipline-card, html[data-theme='open-field'] .discipline-card:nth-child(n) { min-height: 22rem; transform: none; }
+  html[data-theme='open-field'] .discipline-card, html[data-theme='open-field'] .discipline-card:nth-child(n) { min-height: 22rem; padding: 4rem; transform: none; }
   html[data-theme='open-field'] .discipline-card:hover, html[data-theme='open-field'] .discipline-card:focus-visible, html[data-theme='open-field'] .discipline-card.is-active { transform: translateY(-0.4rem); }
   .network-section { grid-template-columns: 1fr; gap: 3rem; }
   .journal-section { grid-template-columns: 1fr; gap: 3rem; }
@@ -312,7 +315,7 @@ html[data-theme='open-field'] .story-section { margin-top: 8rem; }
   .discipline-grid { grid-template-columns: 1fr; margin-top: 2rem; }
   .discipline-card { min-height: 24rem; }
   html[data-theme='open-field'] .discipline-grid { min-height: 0; padding: 1.5rem 0 3rem; background-position: center; }
-  html[data-theme='open-field'] .discipline-card, html[data-theme='open-field'] .discipline-card:nth-child(n) { min-height: 22rem; width: min(100%, 22rem); margin: 0 auto; }
+  html[data-theme='open-field'] .discipline-card, html[data-theme='open-field'] .discipline-card:nth-child(n) { min-height: 22rem; width: min(100%, 22rem); margin: 0 auto; padding: 3.5rem; }
   html[data-theme='signal-sound'] .discipline-card { min-height: 22rem; display: flex; padding: 1.2rem 0; }
   html[data-theme='signal-sound'] .discipline-card-body { margin-right: 0; }
   html[data-theme='signal-sound'] .discipline-media { min-height: 0; height: 8rem; width: 100%; margin-top: 1rem; aspect-ratio: auto; }
